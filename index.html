@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>النظام المحاسبي الشامل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="app-title">النظام المحاسبي الشامل</h1>
+                <div class="header-actions">
+                    <button class="btn-secondary" id="exportBtn">تصدير التقارير</button>
+                    <select class="currency-selector" id="defaultCurrency">
+                        <option value="TRY">ليرة تركية</option>
+                        <option value="USD">دولار أمريكي</option>
+                        <option value="EUR">يورو</option>
+                        <option value="SYP">ليرة سورية</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="navigation">
+            <div class="nav-container">
+                <button class="nav-item active" data-section="accounts">شجرة الحسابات</button>
+                <button class="nav-item" data-section="journal">القيود اليومية</button>
+                <button class="nav-item" data-section="ledger">دفتر الأستاذ العام</button>
+                <button class="nav-item" data-section="trial">ميزان المراجعة</button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Chart of Accounts Section -->
+            <section id="accounts" class="content-section active">
+                <div class="section-header">
+                    <h2>شجرة الحسابات</h2>
+                    <button class="btn-primary" id="addAccountBtn">إضافة حساب جديد</button>
+                </div>
+                
+                <div class="accounts-grid">
+                    <div class="accounts-tree" id="accountsTree">
+                        <!-- Accounts will be populated here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Journal Entries Section -->
+            <section id="journal" class="content-section">
+                <div class="section-header">
+                    <h2>القيود اليومية</h2>
+                    <button class="btn-primary" id="addJournalBtn">إضافة قيد جديد</button>
+                </div>
+                
+                <div class="journal-container">
+                    <div class="journal-form card" id="journalForm" style="display: none;">
+                        <h3>قيد يومي جديد</h3>
+                        <form id="journalEntryForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>التاريخ</label>
+                                    <input type="date" id="journalDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>رقم المرجع</label>
+                                    <input type="text" id="referenceNo" placeholder="مثال: INV-001">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>الوصف</label>
+                                <input type="text" id="description" placeholder="وصف العملية المحاسبية" required>
+                            </div>
+                            
+                            <div class="journal-details">
+                                <h4>تفاصيل القيد</h4>
+                                <div id="journalDetailsContainer">
+                                    <!-- Journal details will be added here -->
+                                </div>
+                                <button type="button" class="btn-secondary" id="addDetailBtn">إضافة سطر</button>
+                            </div>
+                            
+                            <div class="balance-summary" id="balanceSummary">
+                                <div class="balance-item">
+                                    <span>إجمالي المدين:</span>
+                                    <span id="totalDebit">0.00</span>
+                                </div>
+                                <div class="balance-item">
+                                    <span>إجمالي الدائن:</span>
+                                    <span id="totalCredit">0.00</span>
+                                </div>
+                                <div class="balance-item difference" id="balanceDifference">
+                                    <span>الفرق:</span>
+                                    <span id="difference">0.00</span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary" id="saveJournalBtn">حفظ القيد</button>
+                                <button type="button" class="btn-secondary" id="cancelJournalBtn">إلغاء</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="journal-list" id="journalList">
+                        <!-- Journal entries will be listed here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- General Ledger Section -->
+            <section id="ledger" class="content-section">
+                <div class="section-header">
+                    <h2>دفتر الأستاذ العام</h2>
+                    <div class="ledger-filters">
+                        <select id="ledgerAccount" class="filter-select">
+                            <option value="">جميع الحسابات</option>
+                        </select>
+                        <input type="date" id="ledgerFromDate" class="filter-input">
+                        <input type="date" id="ledgerToDate" class="filter-input">
+                        <button class="btn-secondary" id="filterLedgerBtn">فلترة</button>
+                    </div>
+                </div>
+                
+                <div class="ledger-table-container">
+                    <table class="data-table" id="ledgerTable">
+                        <thead>
+                            <tr>
+                                <th>التاريخ</th>
+                                <th>اسم الحساب</th>
+                                <th>الوصف</th>
+                                <th>المدين</th>
+                                <th>الدائن</th>
+                                <th>الرصيد</th>
+                                <th>العملة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ledgerTableBody">
+                            <!-- Ledger entries will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Trial Balance Section -->
+            <section id="trial" class="content-section">
+                <div class="section-header">
+                    <h2>ميزان المراجعة</h2>
+                    <div class="trial-filters">
+                        <select id="trialCurrency" class="filter-select">
+                            <option value="">جميع العملات</option>
+                            <option value="TRY">ليرة تركية</option>
+                            <option value="USD">دولار أمريكي</option>
+                            <option value="EUR">يورو</option>
+                            <option value="SYP">ليرة سورية</option>
+                        </select>
+                        <button class="btn-secondary" id="generateTrialBtn">إنشاء الميزان</button>
+                    </div>
+                </div>
+                
+                <div class="trial-table-container">
+                    <table class="data-table" id="trialTable">
+                        <thead>
+                            <tr>
+                                <th>رمز الحساب</th>
+                                <th>اسم الحساب</th>
+                                <th>إجمالي المدين</th>
+                                <th>إجمالي الدائن</th>
+                                <th>الرصيد</th>
+                                <th>العملة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="trialTableBody">
+                            <!-- Trial balance will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="accountModal">
+            <div class="modal-header">
+                <h3 id="accountModalTitle">إضافة حساب جديد</h3>
+                <button class="modal-close" id="closeAccountModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="accountForm">
+                    <div class="form-group">
+                        <label>رمز الحساب</label>
+                        <input type="text" id="accountCode" required>
+                    </div>
+                    <div class="form-group">
+                        <label>اسم الحساب</label>
+                        <input type="text" id="accountName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>نوع الحساب</label>
+                        <select id="accountType" required>
+                            <option value="">اختر النوع</option>
+                            <option value="Asset">أصول</option>
+                            <option value="Liability">التزامات</option>
+                            <option value="Revenue">إيرادات</option>
+                            <option value="Expense">مصاريف</option>
+                            <option value="Equity">حقوق الملكية</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>الحساب الأب</label>
+                        <select id="parentAccount">
+                            <option value="">حساب رئيسي</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>العملة</label>
+                        <select id="accountCurrency">
+                            <option value="All">جميع العملات</option>
+                            <option value="TRY">ليرة تركية</option>
+                            <option value="USD">دولار أمريكي</option>
+                            <option value="EUR">يورو</option>
+                            <option value="SYP">ليرة سورية</option>
+                        </select>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="submit" class="btn-primary">حفظ</button>
+                        <button type="button" class="btn-secondary" id="cancelAccountBtn">إلغاء</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
